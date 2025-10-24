@@ -1,0 +1,240 @@
+body{
+    position: relative;
+    background-color: #202120;
+}
+
+.nav{
+    position: fixed;
+    background-color: blue;
+    width: 100;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+.filter_buttons{
+    display: flex;
+    justify-content: center;
+    padding-bottom: 10px;
+    width: 50%;
+    margin: 0 auto;
+}
+
+.filter_buttons a{
+    text-decoration: none;
+    padding: 5px;
+    border-radius: 3px;
+    font-style: italic;
+    font-weight: bold;
+    text-transform: lowercase;
+    margin: 2px;
+    
+}
+.active{
+    border-bottom: 2px solid rgb(70, 70, 70) ;
+    color: rgb(70, 70, 70);
+
+}
+.active:hover{
+    border-bottom: 3px solid rgb(225, 222, 222) ;
+    color: rgb(222, 214, 214);
+}
+.land_scape, .portrait, .architecture{
+    border-bottom: 2px solid rgb(225, 222, 222) ;
+    color: rgb(222, 214, 214);
+
+}
+.land_scape:hover, .portrait:hover, .architecture:hover{
+    border-bottom: 3px solid rgb(70, 70, 70) ;
+    color: rgb(70, 70, 70);
+
+}
+.active::after{
+    color: aqua;
+}
+
+.gallery{
+    margin-top: 60px;
+}
+#landscapes{
+    display: none;
+}
+#portraits{
+    display: none;
+}
+#architectures{
+    display: none;
+}
+.land_scape_tag{
+    color: green;
+    text-align: center;
+    padding-bottom: 0;
+    margin-top: 0;
+}
+.portrait_tag{
+    color: lightblue;;
+    text-align: center;
+    padding-bottom: 0;
+    margin-top: 0;
+}
+.architecture_tag{
+    color: rgb(118, 85, 69);
+    text-align: center;
+    padding-bottom: 0;
+    margin-top: 0;
+}
+/* .portrait{
+   background-color: rgb(144, 144, 140);
+}
+.architecture{
+   background-color: rgb(118, 56, 24);
+} */
+.category{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 90vw;
+    margin: 0 auto;
+    gap: 10px;
+    padding: 5px;
+    justify-items: center;
+}
+.gallery:target .category {
+  display: none;
+}
+#all:target .category {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 90vw;
+    margin: 0 auto;
+    gap: 10px;
+    padding: 5px;
+    justify-items: center;
+}
+
+#landscapes:target,
+#portraits:target,
+#architectures:target {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 90vw;
+    margin: 0 auto;
+    gap: 10px;
+    padding: 5px;
+    justify-items: center;
+}
+
+.image-land, .image-port, .image-arch{
+    border: 1px 0 solid #171616;
+    /* border-top: 1px solid #171616; */
+    border-radius: 8px;
+    width: 300px;
+    height: 200px;
+    padding:0; 
+    overflow: hidden;
+}
+
+.image-land:hover, .image-port:hover, .image-arch:hover{
+    height: 400px;
+}
+.image-land img, .image-port img, .image-arch img{
+    border-radius: 8px;
+    width: 100%;
+    height: 60%;
+    /* border: 2px solid greenyellow; */
+}
+
+.image-land{
+    background-color: #d4e3e7;
+    padding: 0 5px;
+}
+
+.image-land p{
+    color: rgb(118, 56, 24);
+    font-style: italic;
+    padding-left: 20px;
+    font-size: 15px;
+}
+
+.image-land h2{
+    text-align: center;
+    color: rgb(196, 167, 130);
+    font-size: 15px;
+    font-weight: bolder;
+    text-transform: lowercase;
+}
+.image-port{
+    /* background-color: #171616;
+    background-color: lightblue; */
+    background-color: #262a2d;
+    padding: 0 5px;
+}
+
+.image-port p{
+    color: rgb(24, 118, 106);
+    font-style: italic;
+    padding-left: 20px;
+    font-size: 15px;
+}
+
+.image-port h2{
+    text-align: center;
+    color: #E0E2DE;
+    font-size: 15px;
+    font-weight: bolder;
+    text-transform: lowercase;
+}
+.image-arch{
+    /* background-color: #171616;
+    background-color: lightblue; */
+    background-color: #dee2e4;
+    padding: 0 5px;
+}
+
+.image-arch p{
+    color: rgb(24, 118, 106);
+    font-style: italic;
+    padding-left: 20px;
+    font-size: 15px;
+}
+
+.image-arch h2{
+    text-align: center;
+    color: #767875;
+    font-size: 15px;
+    font-weight: bolder;
+    text-transform: lowercase;
+}
+
+@media (max-width: 768px) {
+    .category{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav{
+    position: fixed;
+    background-color: blue;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+ .gallery{
+    margin-top: 60px;
+}
+}
+@media (max-width: 480px) {
+    .category{
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .nav{
+    position: fixed;
+    background-color: blue;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+.gallery{
+    margin-top: 60px;
+}
+}
